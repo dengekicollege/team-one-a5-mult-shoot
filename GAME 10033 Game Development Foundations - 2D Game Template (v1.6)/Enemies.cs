@@ -12,7 +12,7 @@ namespace MohawkGame2D
         Vector2 direction;
         Vector2 speed;
         Vector2 center;
-  
+        
 
         public void eSprite()
         {
@@ -54,6 +54,30 @@ namespace MohawkGame2D
             {
                 return false;
             }
+        }
+
+        public void boundary()
+        {
+            float playerLeftEdge = position.X-size;
+            float playerRightEdge = position.X+size;
+            float playerTopEdge = position.Y-size;
+            float playerBottomEdge = position.Y+size;
+
+
+            bool isLeftOfWindow = playerLeftEdge <= 0;             // left check
+            bool isRightOfWindow = playerRightEdge >= Window.Width;  // right check
+            bool isAboveWindow = playerTopEdge <= 0;             // top check
+            bool isBelowWindow = playerBottomEdge >= Window.Height; // bottom check
+            if (isLeftOfWindow == true || isRightOfWindow == true || isAboveWindow == true || isBelowWindow == true)
+            {
+                position = center;
+
+            }
+
+            
+
+
+
         }
 
 

@@ -30,6 +30,7 @@ namespace MohawkGame2D
             Window.ClearBackground(5);
             test.movment();
             test.eSprite();
+            test.boundary();
             if(test.hitBox(10, new Vector2(200,200)) == true) 
             {
                 Draw.SetFillColor(Color.Red);
