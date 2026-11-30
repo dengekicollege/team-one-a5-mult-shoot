@@ -14,11 +14,10 @@ namespace MohawkGame2D
         ///     Setup runs once before the game loop begins.
         /// </summary>
         
-        Enemies test = new Enemies();
+    
         public void Setup()
         {
-            Window.SetSize(400, 400);
-            test.SetUp();
+        
         
         }
 
@@ -27,20 +26,7 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-            Window.ClearBackground(5);
-            test.movment();
-            test.eSprite();
-            test.boundary();
-            if(test.hitBox(10, new Vector2(200,200)) == true) 
-            {
-                Draw.SetFillColor(Color.Red);
-                Draw.Circle(200,200, 10);
-            }
-            else
-            {
-                Draw.SetFillColor(Color.White);
-                Draw.Circle(200, 200, 10);
-            }
+          
         }
     }
 
