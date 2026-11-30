@@ -22,15 +22,14 @@ namespace MohawkGame2D
         }
         public void SetUp()
         {
+            center = Window.Size / 2;
             speed = new Vector2(100, 100);
-            position = Random.Vector2(new Vector2(-100,-100), new Vector2(500,500));
+            position = Random.Vector2(new Vector2(Window.Width-100,Window.Height-100), new Vector2(Window.Width+100,Window.Height+100));
             while((Vector2.Distance(position,center) >= Window.Width/2) != true)
             {
-                position = Random.Vector2(new Vector2(-100, -100), new Vector2(500, 500));
+                position = Random.Vector2(new Vector2(Window.Width - 100, Window.Height - 100), new Vector2(Window.Width + 100, Window.Height + 100));
 
             }
-            center = Window.Size / 2;
-
             Vector2 postocircle = center - position;
             direction = Vector2.Normalize(postocircle);
           
