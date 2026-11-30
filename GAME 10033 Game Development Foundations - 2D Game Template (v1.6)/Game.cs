@@ -17,8 +17,9 @@ namespace MohawkGame2D
         Enemies test = new Enemies();
         public void Setup()
         {
-            test.SetUp();
             Window.SetSize(400, 400);
+            test.SetUp();
+        
         }
 
         /// <summary>
@@ -29,6 +30,16 @@ namespace MohawkGame2D
             Window.ClearBackground(5);
             test.movment();
             test.eSprite();
+            if(test.hitBox(10, new Vector2(200,200)) == true) 
+            {
+                Draw.SetFillColor(Color.Red);
+                Draw.Circle(200,200, 10);
+            }
+            else
+            {
+                Draw.SetFillColor(Color.White);
+                Draw.Circle(200, 200, 10);
+            }
         }
     }
 

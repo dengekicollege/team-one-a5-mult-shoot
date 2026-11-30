@@ -7,53 +7,54 @@ namespace MohawkGame2D
 {
     internal class Enemies
     {
-
+        float size = 10;
         Vector2 position;
         Vector2 direction;
         Vector2 speed;
-        Vector2 center = new Vector2(Window.Width / 2, Window.Height / 2);
+        Vector2 center;
+  
 
         public void eSprite()
         {
             Draw.FillColor = Color.White;
             Draw.Circle(position, 10);
+            
         }
         public void SetUp()
         {
-            speed = new Vector2(10, 10); //* Time.DeltaTime;
-            position.X = Random.Integer(0,420);
-            position.Y = Random.Integer(0, 420);
-            if (position.X > 0)
+            speed = new Vector2(100, 100);
+            position = Random.Vector2(new Vector2(-100,-100), new Vector2(500,500));
+            while((Vector2.Distance(position,center) >= Window.Width/2) != true)
             {
-                position.X = -5;
-            }
-            if (position.X < Window.Width)
-            {
-                position.X =Random.Integer(Window.Width, Window.Width+10);
-            }
-            if (position.Y > 0)
-            {
-                position.Y = -5;
-            }
-            if (position.Y < Window.Height)
-            {
-                position.Y = Window.Height + 5;
-            }
+                position = Random.Vector2(new Vector2(-100, -100), new Vector2(500, 500));
 
+            }
+            center = Window.Size / 2;
 
-            Vector2 distance = center - position;
-            direction = Vector2.Normalize(distance);
+            Vector2 postocircle = center - position;
+            direction = Vector2.Normalize(postocircle);
           
         }
         public void movment()
         {
-
-           
-            Vector2 velocity = speed*direction;
+            Vector2 velocity = speed*direction*Time.DeltaTime; ;
             position += velocity;
         }
 
+        public bool hitBox(float rad, Vector2 point)
+        {
 
+            float circlesRadii = rad + size;
+            bool ishitboxHit = Vector2.Distance(position, point) <= circlesRadii;
+            if (ishitboxHit == true)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
 
 
     }
