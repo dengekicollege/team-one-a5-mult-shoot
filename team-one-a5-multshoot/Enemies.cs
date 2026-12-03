@@ -19,13 +19,7 @@ namespace MohawkGame2D
         bool field = false;
       
        
-        //Draws the enemy sprite
-        public void eSprite()
-        {
-            Draw.FillColor = Color.White;
-            Draw.Circle(position, 50);
-            
-        }
+        Monsters sprites = new Monsters();
 
 
 
@@ -33,6 +27,7 @@ namespace MohawkGame2D
         //Sets spawn position, and sets the direction it moves in
         public void Spawn()
         {
+            sprites.Setup();
             exist = true;
             center = Window.Size / 2;
             speed = Random.Vector2(80, 120, 80, 120);
@@ -53,7 +48,8 @@ namespace MohawkGame2D
             {
                 movment();
                 boundary();
-                eSprite();
+                sprites.position = position;
+                sprites.Update();
                
             }
             else 

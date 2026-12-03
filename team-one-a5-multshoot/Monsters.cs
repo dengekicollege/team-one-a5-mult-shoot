@@ -28,6 +28,7 @@ public class Monsters
         int subsetY = 0;
         Vector2 subsetOrigin = new Vector2(subsetX, subsetY);
         Vector2 subsetSize = new Vector2(width, height);
+        Graphics.Scale = 0.5f;
         Graphics.DrawSubset(monsters, position, subsetOrigin, subsetSize);
     }
 
