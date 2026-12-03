@@ -23,7 +23,7 @@ namespace MohawkGame2D
 
             Window.SetTitle("Mult Shoot");
 
-            Vector2 spawnpos0 = new Vector2(341, Window.Height / 2);
+            player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, 341, Window.Height / 1.5f);
 
             Vector2 spawnpos1 = new Vector2(682, Window.Height / 2);
 
