@@ -13,10 +13,12 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
+        Monsters Monsters = new Monsters();
         public void Setup()
         {
-            Window.SetTitle("2 Player Tank Survivor");
+            Window.SetTitle("Tank Survivor Versus");
             Window.SetSize(1024, 1024);
+            Monsters.Setup();
         }
 
         /// <summary>
@@ -24,7 +26,8 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-
+            Window.ClearBackground(200);
+            Monsters.Update();
         }
     }
 
