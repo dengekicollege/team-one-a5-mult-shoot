@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MohawkGame2D
 {
@@ -14,8 +15,9 @@ namespace MohawkGame2D
         Vector2 direction;
         Vector2 speed;
         Vector2 center;
+        Vector2 velocity;
         bool field = false;
-
+      
        
         //Draws the enemy sprite
         public void eSprite()
@@ -34,6 +36,7 @@ namespace MohawkGame2D
             exist = true;
             center = Window.Size / 2;
             speed = Random.Vector2(80, 120, 80, 120);
+         
             position = Random.PointOnCircle()*1100 +center;
             
            
@@ -63,7 +66,7 @@ namespace MohawkGame2D
         //Controls how and where the enemy moves
         public void movment()
         {
-            Vector2 velocity = speed*direction*Time.DeltaTime; ;
+            velocity = speed*direction*Time.DeltaTime; ;
             position += velocity;
         }
 
@@ -116,6 +119,43 @@ namespace MohawkGame2D
 
 
 
+        }
+
+        public void TryCollideWithOtherEnemies(Enemies[] enemys)
+        {
+            // if colliding
+            //      change velocity
+
+            foreach (Enemies other in enemys)
+            {
+                // Do not try to collide this eyeball with itself
+                if (this == other)
+                    continue; // skip this element of the array
+
+                // Minimum distance to not be colliding
+                float sumRadii = this.size + other.size;
+                // 
+                Vector2 fromThisToOther = other.position - this.position;
+                Vector2 direction = Vector2.Normalize(fromThisToOther);
+                float distance = fromThisToOther.Length();
+
+                // Do circle-circle collision check
+                bool doOverlap = distance < sumRadii;
+                if (doOverlap == true)
+                {
+                    // Move so they are not overlapping
+                    
+                    Vector2 displacement = direction;
+                    // Move other away from this
+                    other.position += displacement;
+                    // Move this away from toher in opposite direction
+                    this.position -= displacement;
+                    
+                    // change velocity
+                    this.velocity = this.velocity.Length() * -direction;
+                    other.velocity = other.velocity.Length() * +direction;
+                }
+            }
         }
 
 
