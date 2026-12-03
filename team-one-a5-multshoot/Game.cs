@@ -15,6 +15,8 @@ namespace MohawkGame2D
 
         Player player1 = new Player();
         Player player2 = new Player();
+
+        Enemies[] enemys = new Enemies[10000];
         public void Setup()
         {
             Window.SetSize(1024, 1024);
@@ -24,6 +26,12 @@ namespace MohawkGame2D
             Vector2 spawnpos0 = new Vector2(341, Window.Height / 2);
 
             Vector2 spawnpos1 = new Vector2(682, Window.Height / 2);
+
+            for (int i = 0; i < 100; i++)
+            {
+                enemys[i]= new Enemies();
+                enemys[i].Spawn();
+            }
 
             player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, spawnpos0);
 
@@ -37,9 +45,19 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(Color.Green);
 
+            for (int i = 0; i < 100; i++)
+            {
+              
+
+                enemys[i].life();
+
+            }
+
             player1.Update();
 
             player2.Update();
+
+
         }
     }
 

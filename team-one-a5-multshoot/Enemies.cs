@@ -9,7 +9,7 @@ namespace MohawkGame2D
     {
 
         bool exist = true;
-        float size = 10;
+        float size = 50;
         Vector2 position;
         Vector2 direction;
         Vector2 speed;
@@ -21,7 +21,7 @@ namespace MohawkGame2D
         public void eSprite()
         {
             Draw.FillColor = Color.White;
-            Draw.Circle(position, 10);
+            Draw.Circle(position, 50);
             
         }
 
@@ -33,13 +33,10 @@ namespace MohawkGame2D
         {
             exist = true;
             center = Window.Size / 2;
-            speed = new Vector2(100, 100);
-            position = Random.Vector2(new Vector2(Window.Width-100,Window.Height-100), new Vector2(Window.Width+100,Window.Height+100));
-            while((Vector2.Distance(position,center) >= Window.Width/2) != true)
-            {
-                position = Random.Vector2(new Vector2(Window.Width - 100, Window.Height - 100), new Vector2(Window.Width + 100, Window.Height + 100));
-
-            }
+            speed = Random.Vector2(80, 120, 80, 120);
+            position = Random.PointOnCircle()*1100 +center;
+            
+           
             Vector2 postocircle = center - position;
             direction = Vector2.Normalize(postocircle);
           
