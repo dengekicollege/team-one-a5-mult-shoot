@@ -1,7 +1,6 @@
-﻿// Include the namespaces (code libraries) you need below.
-using System;
+﻿using System;
 using System.Numerics;
-
+using System.IO;
 // The namespace your code is in.
 namespace MohawkGame2D
 {
@@ -13,12 +12,22 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
-        
-    
+
+        Player player1 = new Player();
+        Player player2 = new Player();
         public void Setup()
         {
-        
-        
+            Window.SetSize(1024, 1024);
+
+            Window.SetTitle("Mult Shoot");
+
+            Vector2 spawnpos0 = new Vector2(341, Window.Height / 2);
+
+            Vector2 spawnpos1 = new Vector2(682, Window.Height / 2);
+
+            player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, spawnpos0);
+
+            player2.Setup(KeyboardKey.Down, KeyboardKey.Up, KeyboardKey.Right, KeyboardKey.Left, Color.Blue, spawnpos1);
         }
 
         /// <summary>
@@ -26,7 +35,11 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-          
+            Window.ClearBackground(Color.Green);
+
+            player1.Update();
+
+            player2.Update();
         }
     }
 
