@@ -50,6 +50,7 @@ namespace MohawkGame2D
                 boundary();
                 sprites.position = position;
                 sprites.Update();
+                
                
             }
             else 

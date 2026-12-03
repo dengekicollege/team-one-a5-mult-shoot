@@ -52,13 +52,9 @@ namespace MohawkGame2D
 
             player2.Update();
 
-          
-
-
             for (int i = 0; i < enemys.Length; i++)
             {
               
-
                 enemys[i].life();
 
             }
