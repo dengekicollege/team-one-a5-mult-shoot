@@ -21,13 +21,13 @@ namespace MohawkGame2D
 
             Window.SetTitle("Mult Shoot");
 
-            Vector2 spawnpos0 = new Vector2(341, Window.Height / 2);
+            //Vector2 spawnpos0 = new Vector2(341, Window.Height / 2);
 
-            Vector2 spawnpos1 = new Vector2(682, Window.Height / 2);
+            //Vector2 spawnpos1 = new Vector2(682, Window.Height / 2);
 
-            player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, spawnpos0);
+            player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, 341, Window.Height/ 1.5f);
 
-            player2.Setup(KeyboardKey.Down, KeyboardKey.Up, KeyboardKey.Right, KeyboardKey.Left, Color.Blue, spawnpos1);
+            player2.Setup(KeyboardKey.Down, KeyboardKey.Up, KeyboardKey.Right, KeyboardKey.Left, Color.Blue, 682, Window.Height / 1.5f);
         }
 
         /// <summary>

@@ -17,14 +17,15 @@ namespace MohawkGame2D
         Color playerColor;
 
         // setup a new player with unique controls
-        public void Setup(KeyboardKey down, KeyboardKey up, KeyboardKey right, KeyboardKey left, Color color, Vector2 pos)
+        public void Setup(KeyboardKey down, KeyboardKey up, KeyboardKey right, KeyboardKey left, Color color, float x, float y)
         {
             this.down = down;
             this.up = up;
             this.right = right;
             this.left = left;
             this.playerColor = color;
-            this.playerPos = pos;
+            this.playerPos = new Vector2(x, y);
+
         }
         int playerSpeed;
 
