@@ -37,7 +37,7 @@ namespace MohawkGame2D
             center = Window.Size / 2;
             speed = Random.Vector2(80, 120, 80, 120);
          
-            position = Random.PointOnCircle()*1100 +center;
+            position = Random.PointOnCircle()*Random.Integer(1100,1600) +center;
             
            
             Vector2 postocircle = center - position;
