@@ -13,9 +13,12 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
+        
+    
         public void Setup()
         {
-
+        
+        
         }
 
         /// <summary>
@@ -23,7 +26,7 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-
+          
         }
     }
 
