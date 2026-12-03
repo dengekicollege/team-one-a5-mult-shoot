@@ -9,9 +9,6 @@ namespace MohawkGame2D
     public class Player
     {
         public Vector2 playerPos;
-
-
-
         // keyboard vars
         KeyboardKey down;
         KeyboardKey up;
@@ -20,18 +17,14 @@ namespace MohawkGame2D
         Color playerColor;
 
         // setup a new player with unique controls
-        public void Setup(KeyboardKey down, KeyboardKey up, KeyboardKey right, KeyboardKey left, Color color)
+        public void Setup(KeyboardKey down, KeyboardKey up, KeyboardKey right, KeyboardKey left, Color color, Vector2 pos)
         {
-
-            playerPos.X = Window.Width / 3;
-
-            playerPos.Y = Window.Height / 2;
-
             this.down = down;
             this.up = up;
             this.right = right;
             this.left = left;
             this.playerColor = color;
+            this.playerPos = pos;
         }
         int playerSpeed;
 
@@ -40,7 +33,8 @@ namespace MohawkGame2D
         Vector2 aimDir;
         public void Update()
         {
-            playerSpeed = 100;
+            //drawing the tank, get rid of this or replace with tank sprites
+            playerSpeed = 300;
             Draw.FillColor = playerColor;
             Draw.SetLineColor(Color.Black);
             Draw.SetLineSize(10);
@@ -67,33 +61,29 @@ namespace MohawkGame2D
             // movement checks
             if (Input.IsKeyboardKeyDown(down))
             {
-                //Draw.Line(playerPos, aim[0]);
                 playerPos.Y += playerSpeed * Time.DeltaTime;
                 aimDir = aim[0];
                 
             }
             else if (Input.IsKeyboardKeyDown(up))
             {
-                //Draw.Line(playerPos, aim[1]);
                 playerPos.Y -= playerSpeed * Time.DeltaTime;
                 aimDir = aim[1];
                 
             }
             else if (Input.IsKeyboardKeyDown(right))
             {
-                //Draw.Line(playerPos, aim[2]);
                 playerPos.X += playerSpeed * Time.DeltaTime;
                 aimDir = aim[2];
                 
             }
             else if (Input.IsKeyboardKeyDown(left))
             {
-                //Draw.Line(playerPos, aim[3]);
                 playerPos.X -= playerSpeed * Time.DeltaTime;
                 aimDir = aim[3];
                 
             }
-
+            //drawing cannon
             Draw.Line(playerPos, aimDir);
 
         }
