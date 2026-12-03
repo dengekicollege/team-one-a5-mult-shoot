@@ -15,7 +15,8 @@ namespace MohawkGame2D
         /// </summary>
         public void Setup()
         {
-              
+            Window.SetTitle("2 Player Tank Survivor");
+            Window.SetSize(1024, 1024);
         }
 
         /// <summary>
