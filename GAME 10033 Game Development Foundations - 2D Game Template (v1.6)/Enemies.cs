@@ -29,7 +29,7 @@ namespace MohawkGame2D
 
 
         //Sets spawn position, and sets the direction it moves in
-        public void SetUp()
+        public void Spawn()
         {
             exist = true;
             center = Window.Size / 2;
