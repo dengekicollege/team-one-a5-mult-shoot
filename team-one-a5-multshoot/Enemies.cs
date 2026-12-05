@@ -48,7 +48,7 @@ namespace MohawkGame2D
             {
                 movment();
                 boundary();
-                sprites.position = position;
+                sprites.position = position- new Vector2 (50,50);
                 sprites.Update();
                 
                
