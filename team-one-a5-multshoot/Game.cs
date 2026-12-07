@@ -47,7 +47,8 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-            Window.ClearBackground(Color.Green);
+            Background BG = new Background();
+            BG.Update();
 
             player1.Update();
 
