@@ -15,7 +15,8 @@ namespace MohawkGame2D
 
         Player player1 = new Player();
         Player player2 = new Player();
-
+        Bullet player1bullet = new Bullet();
+        Bullet player2bullet = new Bullet();
         Enemies[] enemys = new Enemies[100];
         public void Setup()
         {
@@ -39,6 +40,10 @@ namespace MohawkGame2D
             player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, 341, Window.Height / 1.5f);
 
             player2.Setup(KeyboardKey.Down, KeyboardKey.Up, KeyboardKey.Right, KeyboardKey.Left, Color.Blue, 682, Window.Height / 1.5f);
+
+            player1bullet.Setup(KeyboardKey.Space, player1);
+
+            player2bullet.Setup(KeyboardKey.Space, player2);
         }
 
         /// <summary>
@@ -59,7 +64,9 @@ namespace MohawkGame2D
 
             }
 
-         
+            Bullet bullet1 = new Bullet();
+
+            bullet1.Update();
 
 
         }
