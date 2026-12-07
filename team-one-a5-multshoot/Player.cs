@@ -25,7 +25,6 @@ namespace MohawkGame2D
             this.left = left;
             this.playerColor = color;
             this.playerPos = new Vector2(x, y);
-
         }
         int playerSpeed;
 

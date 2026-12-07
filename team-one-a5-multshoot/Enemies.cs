@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MohawkGame2D
 {
@@ -9,21 +10,16 @@ namespace MohawkGame2D
     {
 
         bool exist = true;
-        float size = 10;
+        float size = 50;
         Vector2 position;
         Vector2 direction;
         Vector2 speed;
         Vector2 center;
+        Vector2 velocity;
         bool field = false;
-
+      
        
-        //Draws the enemy sprite
-        public void eSprite()
-        {
-            Draw.FillColor = Color.White;
-            Draw.Circle(position, 10);
-            
-        }
+        Monsters sprites = new Monsters();
 
 
 
@@ -31,15 +27,14 @@ namespace MohawkGame2D
         //Sets spawn position, and sets the direction it moves in
         public void Spawn()
         {
+            sprites.Setup();
             exist = true;
             center = Window.Size / 2;
-            speed = new Vector2(100, 100);
-            position = Random.Vector2(new Vector2(Window.Width-100,Window.Height-100), new Vector2(Window.Width+100,Window.Height+100));
-            while((Vector2.Distance(position,center) >= Window.Width/2) != true)
-            {
-                position = Random.Vector2(new Vector2(Window.Width - 100, Window.Height - 100), new Vector2(Window.Width + 100, Window.Height + 100));
-
-            }
+            speed = Random.Vector2(80, 120, 80, 120);
+         
+            position = Random.PointOnCircle()*Random.Integer(1100,1600) +center;
+            
+           
             Vector2 postocircle = center - position;
             direction = Vector2.Normalize(postocircle);
           
@@ -53,7 +48,9 @@ namespace MohawkGame2D
             {
                 movment();
                 boundary();
-                eSprite();
+                sprites.position = position- new Vector2 (50,50);
+                sprites.Update();
+                
                
             }
             else 
@@ -66,7 +63,7 @@ namespace MohawkGame2D
         //Controls how and where the enemy moves
         public void movment()
         {
-            Vector2 velocity = speed*direction*Time.DeltaTime; ;
+            velocity = speed*direction*Time.DeltaTime; ;
             position += velocity;
         }
 
@@ -119,6 +116,43 @@ namespace MohawkGame2D
 
 
 
+        }
+
+        public void TryCollideWithOtherEnemies(Enemies[] enemys)
+        {
+            // if colliding
+            //      change velocity
+
+            foreach (Enemies other in enemys)
+            {
+                // Do not try to collide this eyeball with itself
+                if (this == other)
+                    continue; // skip this element of the array
+
+                // Minimum distance to not be colliding
+                float sumRadii = this.size + other.size;
+                // 
+                Vector2 fromThisToOther = other.position - this.position;
+                Vector2 direction = Vector2.Normalize(fromThisToOther);
+                float distance = fromThisToOther.Length();
+
+                // Do circle-circle collision check
+                bool doOverlap = distance < sumRadii;
+                if (doOverlap == true)
+                {
+                    // Move so they are not overlapping
+                    
+                    Vector2 displacement = direction;
+                    // Move other away from this
+                    other.position += displacement;
+                    // Move this away from toher in opposite direction
+                    this.position -= displacement;
+                    
+                    // change velocity
+                    this.velocity = this.velocity.Length() * -direction;
+                    other.velocity = other.velocity.Length() * +direction;
+                }
+            }
         }
 
 
