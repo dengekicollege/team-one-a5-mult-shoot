@@ -59,9 +59,6 @@ namespace MohawkGame2D
 
             }
 
-         
-
-
         }
     }
 

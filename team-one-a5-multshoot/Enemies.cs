@@ -30,8 +30,8 @@ namespace MohawkGame2D
             sprites.Setup();
             exist = true;
             center = Window.Size / 2;
-            speed = Random.Vector2(80, 120, 80, 120);
-         
+            //speed = Random.Vector2(80, 120, 80, 120);
+            speed = new Vector2(80, 80);
             position = Random.PointOnCircle()*Random.Integer(1100,1600) +center;
             
            
@@ -39,7 +39,7 @@ namespace MohawkGame2D
             direction = Vector2.Normalize(postocircle);
           
         }
-       
+        
         
         //Controls Enemy Existence 
         public void life()
@@ -117,7 +117,7 @@ namespace MohawkGame2D
 
 
         }
-
+        //makes it so that the enemies don't overlap on spawn 
         public void TryCollideWithOtherEnemies(Enemies[] enemys)
         {
             // if colliding
@@ -125,7 +125,7 @@ namespace MohawkGame2D
 
             foreach (Enemies other in enemys)
             {
-                // Do not try to collide this eyeball with itself
+                // Do not try to collide this enemy with itself
                 if (this == other)
                     continue; // skip this element of the array
 
@@ -142,7 +142,7 @@ namespace MohawkGame2D
                 {
                     // Move so they are not overlapping
                     
-                    Vector2 displacement = direction;
+                    Vector2 displacement = direction*4;
                     // Move other away from this
                     other.position += displacement;
                     // Move this away from toher in opposite direction
