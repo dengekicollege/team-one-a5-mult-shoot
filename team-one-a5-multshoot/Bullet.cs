@@ -11,7 +11,7 @@ public class Bullet
 
 	Player player;
 
-    Vector2 playerPosition = new Vector2();
+    Vector2 playerPosition;
     public void Setup(KeyboardKey shoot, Player player)
 	{
 		this.shoot = shoot;

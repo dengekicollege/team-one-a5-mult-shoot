@@ -64,9 +64,11 @@ namespace MohawkGame2D
 
             }
 
-            Bullet bullet1 = new Bullet();
+            player1bullet.Update();
 
-            bullet1.Update();
+            player2bullet.Update();
+
+           
 
 
         }
