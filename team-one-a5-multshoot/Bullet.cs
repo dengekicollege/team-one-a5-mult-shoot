@@ -10,8 +10,12 @@ public class Bullet
 	KeyboardKey shoot;
 
 	Player player;
-
+	
     Vector2 playerPosition;
+
+	Vector2 direction;
+
+	//set up shoot key and the player to go along with it
     public void Setup(KeyboardKey shoot, Player player)
 	{
 		this.shoot = shoot;
@@ -21,7 +25,11 @@ public class Bullet
 
 	public void Update()
 	{
+		//local vars for shooting direction
+
 		playerPosition = player.playerPos;
+
+		direction = player.aimDir;
 
 		if(Input.IsKeyboardKeyDown(KeyboardKey.G) == true)
 		{
