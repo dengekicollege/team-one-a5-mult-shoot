@@ -15,8 +15,8 @@ namespace MohawkGame2D
 
         Player player1 = new Player();
         Player player2 = new Player();
-        Bullet player1bullet = new Bullet();
-        Bullet player2bullet = new Bullet();
+        Bullet[] player1bullet = new Bullet[3];
+        Bullet[] player2bullet = new Bullet[3];
         Enemies[] enemys = new Enemies[100];
         public void Setup()
         {
@@ -37,18 +37,37 @@ namespace MohawkGame2D
                 enemys[i].TryCollideWithOtherEnemies(enemys);
 
             }
+
+            //bullet setups
+
+            for(int i = 0; i < player1bullet.Length; i++)
+            {
+                player1bullet[i] = new Bullet();
+            }
+
+            for(int i = 0; i < player2bullet.Length; i++)
+            {
+                player2bullet[i] = new Bullet();
+            }
+
             player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, 341, Window.Height / 1.5f);
 
             player2.Setup(KeyboardKey.Down, KeyboardKey.Up, KeyboardKey.Right, KeyboardKey.Left, Color.Blue, 682, Window.Height / 1.5f);
+            for (int i = 0; i < player1bullet.Length; i++)
+            {
+                player1bullet[i].Setup(KeyboardKey.Space, player1);
+            }
 
-            player1bullet.Setup(KeyboardKey.Space, player1);
-
-            player2bullet.Setup(KeyboardKey.Space, player2);
+            for (int i = 0; i < player2bullet.Length; i++)
+            {
+                player2bullet[i].Setup(KeyboardKey.Space, player2);
+            }
         }
 
         /// <summary>
         ///     Update runs every frame.
         /// </summary>
+        
         public void Update()
         {
             Window.ClearBackground(Color.Green);
@@ -64,11 +83,48 @@ namespace MohawkGame2D
 
             }
 
-            player1bullet.Update();
 
-            player2bullet.Update();
 
-           
+            //update bullets
+            for (int i = 0; i < player1bullet.Length; i++)
+            {
+                player1bullet[i].Update();
+            }
+            
+
+            for (int i = 0; i < player2bullet.Length; i++)
+            {
+                player2bullet[i].Update();
+            }
+            // hard coded input for setup velocity every time shoot button is pressed
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
+            {
+                for(int i = 0; i < player1bullet.Length; i++)
+                {
+                    player1bullet[i].SetupVelocity(player1.playerPos, 50);
+                }
+            }
+            // update pos and render bullets
+            foreach (Bullet bullet in player1bullet)
+            {
+                bullet.UpdatePosition();
+            }
+
+            foreach (Bullet bullet in player1bullet)
+            {
+                bullet.RenderBullet();
+            }
+
+            foreach (Bullet bullet in player1bullet)
+            {
+                bullet.UpdatePosition();
+            }
+            foreach (Bullet bullet in player1bullet)
+            {
+                bullet.RenderBullet();
+            }
+
+
 
 
         }
