@@ -2,6 +2,7 @@
 using System.Numerics;
 using System.IO;
 using System.ComponentModel;
+using GAME_10033_Game_Development_Foundations___2D_Game_Template__v1._6_;
 // The namespace your code is in.
 namespace MohawkGame2D
 {
@@ -21,6 +22,8 @@ namespace MohawkGame2D
         Bullet player1bullet = new Bullet();
         Bullet player2bullet = new Bullet();
         Background BG = new Background();
+
+        ScoreFunctions scoreFunc = new ScoreFunctions();
         Vector2 direction1;
         Vector2 direction2;
         public void Setup()
@@ -66,7 +69,9 @@ namespace MohawkGame2D
 
             }
 
+            Text.Draw($"Player 1: {scoreFunc.player1Score}", 0, 0);
 
+            Text.Draw($"Player 2: {scoreFunc.player2Score}", 0, 30);
 
           
 
@@ -117,11 +122,15 @@ namespace MohawkGame2D
                 {
 
                     enemys[i].exist = false;
+
+                    scoreFunc.player1ScoreChangeByInt(1);
                 }
                 else if (enemys[i].hitBox(player2bullet.bulletRadius, player2bullet.position) == true)
                 {
 
                     enemys[i].exist = false;
+
+                    scoreFunc.player2ScoreChangeByInt(1);
                 }
 
 
