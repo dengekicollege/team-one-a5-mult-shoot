@@ -69,24 +69,28 @@ namespace MohawkGame2D
             if (Input.IsKeyboardKeyDown(down))
             {
                 playerPos.Y += playerSpeed * Time.DeltaTime;
+                tan.rotate = 180;
                 aimDir = aim[0];
                 
             }
             else if (Input.IsKeyboardKeyDown(up))
             {
                 playerPos.Y -= playerSpeed * Time.DeltaTime;
+                tan.rotate = 0;
                 aimDir = aim[1];
                 
             }
             else if (Input.IsKeyboardKeyDown(right))
             {
                 playerPos.X += playerSpeed * Time.DeltaTime;
+                tan.rotate = 90;
                 aimDir = aim[2];
                 
             }
             else if (Input.IsKeyboardKeyDown(left))
             {
                 playerPos.X -= playerSpeed * Time.DeltaTime;
+                tan.rotate = 270;
                 aimDir = aim[3];
                 
             }

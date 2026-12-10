@@ -24,6 +24,7 @@ public class Monsters
 
     public void Update()
     {
+        Graphics.Rotation = 0;
         int subsetX = randomSprite * width;
         int subsetY = 0;
         Vector2 subsetOrigin = new Vector2(subsetX, subsetY);

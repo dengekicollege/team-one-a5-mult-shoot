@@ -80,9 +80,7 @@ namespace MohawkGame2D
                 respawn();
                 BG.Update();
 
-                player1.Update();
-
-                player2.Update();
+               
 
                 for (int i = 0; i < enemys.Length; i++)
                 {
@@ -199,6 +197,10 @@ namespace MohawkGame2D
                 {
                     gameover = true;
                 }
+
+                player1.Update();
+
+                player2.Update();
 
             }
            
