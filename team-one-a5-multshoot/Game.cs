@@ -138,16 +138,15 @@ namespace MohawkGame2D
 
                 if(player1.hitBox(player2bullet.bulletRadius, player2bullet.position) == true)
                 {
-                    scoreFunc.player1ScoreChangeByInt(5);
-                    scoreFunc.player2ScoreChangeByInt(-5);
+                    scoreFunc.player1ScoreChangeByInt(-2);
+                    scoreFunc.player2ScoreChangeByInt(2);
 
 
                 }
                 if (player2.hitBox(player1bullet.bulletRadius, player1bullet.position) == true)
                 {
-                    scoreFunc.player2ScoreChangeByInt(5);
-                    scoreFunc.player1ScoreChangeByInt(-5);
-
+                    scoreFunc.player2ScoreChangeByInt(-2);
+                    scoreFunc.player1ScoreChangeByInt(2);
 
                 }
 
