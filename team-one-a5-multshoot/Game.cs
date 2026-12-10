@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Numerics;
 using System.IO;
+using System.ComponentModel;
 // The namespace your code is in.
 namespace MohawkGame2D
 {
@@ -16,8 +17,9 @@ namespace MohawkGame2D
 
         Player player1 = new Player();
         Player player2 = new Player();
-
         Enemies[] enemys = new Enemies[100];
+        Bullet player1bullet = new Bullet();
+        Bullet player2bullet = new Bullet();
         public void Setup()
         {
             Window.SetSize(1024, 1024);
@@ -58,6 +60,31 @@ namespace MohawkGame2D
             {
               
                 enemys[i].life();
+
+            }
+
+            
+
+            //shoot for player 1
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
+            {
+                Vector2 direction = player1.aimDir;
+
+                float x = direction.X;
+
+                float y = direction.Y;
+
+                float angleFromPlayerToTarget = MathF.Atan2(y, x);
+
+                //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
+
+                player1bullet.Setup(player1.playerPos, direction * 50);
+            }
+
+            player1bullet.UpdatePosition();
+            //shoot for player 2
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Enter))
+            {
 
             }
 

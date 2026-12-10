@@ -30,7 +30,7 @@ namespace MohawkGame2D
 
         // array for aiming directions
         Vector2[] aim = new Vector2[8];
-        Vector2 aimDir;
+        public Vector2 aimDir;
         public void Update()
         {
             //drawing the tank, get rid of this or replace with tank sprites
