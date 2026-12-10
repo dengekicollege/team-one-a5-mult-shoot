@@ -136,6 +136,7 @@ namespace MohawkGame2D
                 player2bullet.UpdatePosition(direction2);
                 player2bullet.Render();
 
+                //If playershoot eachother steal points
                 if(player1.hitBox(player2bullet.bulletRadius, player2bullet.position) == true)
                 {
                     scoreFunc.player1ScoreChangeByInt(-2);

@@ -88,6 +88,7 @@ namespace MohawkGame2D
             Draw.Line(playerPos, aimDir);
 
         }
+        //Colisioson detection
         public bool hitBox(float rad, Vector2 point)
         {
 
