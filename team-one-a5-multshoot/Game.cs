@@ -26,6 +26,9 @@ namespace MohawkGame2D
         ScoreFunctions scoreFunc = new ScoreFunctions();
         Vector2 direction1;
         Vector2 direction2;
+
+        bool gameover = false;
+        bool win1 = true;
         public void Setup()
         {
             Window.SetSize(1024, 1024);
@@ -55,102 +58,132 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-
-            respawn();
-            BG.Update();
-
-            player1.Update();
-
-            player2.Update();
-
-            for (int i = 0; i < enemys.Length; i++)
+            if(gameover == true)
             {
-              
-                enemys[i].life();
-
-            }
-
-            Text.Draw($"Player 1: {scoreFunc.player1Score}", 0, 0);
-
-            Text.Draw($"Player 2: {scoreFunc.player2Score}", 0, 30);
-
-          
-
-
-            //shoot for player 1
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
-            {
-                direction1 = Vector2.Normalize(player1.aimDir - player1.playerPos);
-
-                float x = direction1.X;
-
-                float y = direction1.Y;
-
-                float angleFromPlayerToTarget = MathF.Atan2(y, x);
-
-                //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
-
-                player1bullet.Setup(player1.aimDir, direction1 * 50);
-                
-            }
-            
-            
-            player1bullet.UpdatePosition(direction1);
-            player1bullet.Render();
-            //shoot for player 2
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Enter) == true)
-            {
-                direction2 = Vector2.Normalize(player2.aimDir - player2.playerPos);
-
-                float x = direction2.X;
-
-                float y = direction2.Y;
-
-                float angleFromPlayerToTarget = MathF.Atan2(y, x);
-
-                //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
-
-                player2bullet.Setup(player2.aimDir, direction2 * 50);
-            }
-
-            player2bullet.UpdatePosition(direction2);
-            player2bullet.Render();
-
-            for (int i = 0; i < enemys.Length; i++)
-            {
-
-                if (enemys[i].hitBox(player1bullet.bulletRadius, player1bullet.position) == true)
+                Window.ClearBackground(255);
+                if (win1 == true)
                 {
-
-                    enemys[i].exist = false;
-
-                    scoreFunc.player1ScoreChangeByInt(1);
-                }
-                else if (enemys[i].hitBox(player2bullet.bulletRadius, player2bullet.position) == true)
-                {
-
-                    enemys[i].exist = false;
-
-                    scoreFunc.player2ScoreChangeByInt(1);
+                    Text.Draw($"Player 1 Wins Score: {scoreFunc.player1Score}", 200, 200);
                 }
 
-                if (enemys[i].hitBox(50, player1.playerPos) == true)
+                else if(win1 == false)
                 {
+                    Text.Draw($"Player 2 Wins Score: {scoreFunc.player2Score}", 200, 200);
 
-                    enemys[i].exist = false;
-
-                    scoreFunc.player1ScoreChangeByInt(-1);
-                }
-                else if (enemys[i].hitBox(50, player2.playerPos) == true)
-                {
-
-                    enemys[i].exist = false;
-
-                    scoreFunc.player2ScoreChangeByInt(-1);
                 }
 
 
             }
+            else
+            {
+                respawn();
+                BG.Update();
+
+                player1.Update();
+
+                player2.Update();
+
+                for (int i = 0; i < enemys.Length; i++)
+                {
+
+                    enemys[i].life();
+
+                }
+
+                Text.Draw($"Player 1: {scoreFunc.player1Score}", 0, 0);
+
+                Text.Draw($"Player 2: {scoreFunc.player2Score}", 0, 30);
+
+
+
+
+                //shoot for player 1
+                if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
+                {
+                    direction1 = Vector2.Normalize(player1.aimDir - player1.playerPos);
+
+                    float x = direction1.X;
+
+                    float y = direction1.Y;
+
+                    float angleFromPlayerToTarget = MathF.Atan2(y, x);
+
+                    //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
+
+                    player1bullet.Setup(player1.aimDir, direction1 * 50);
+
+                }
+
+
+                player1bullet.UpdatePosition(direction1);
+                player1bullet.Render();
+                //shoot for player 2
+                if (Input.IsKeyboardKeyPressed(KeyboardKey.Enter) == true)
+                {
+                    direction2 = Vector2.Normalize(player2.aimDir - player2.playerPos);
+
+                    float x = direction2.X;
+
+                    float y = direction2.Y;
+
+                    float angleFromPlayerToTarget = MathF.Atan2(y, x);
+
+                    //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
+
+                    player2bullet.Setup(player2.aimDir, direction2 * 50);
+                }
+
+                player2bullet.UpdatePosition(direction2);
+                player2bullet.Render();
+
+                for (int i = 0; i < enemys.Length; i++)
+                {
+
+                    if (enemys[i].hitBox(player1bullet.bulletRadius, player1bullet.position) == true)
+                    {
+
+                        enemys[i].exist = false;
+
+                        scoreFunc.player1ScoreChangeByInt(1);
+                    }
+                    else if (enemys[i].hitBox(player2bullet.bulletRadius, player2bullet.position) == true)
+                    {
+
+                        enemys[i].exist = false;
+
+                        scoreFunc.player2ScoreChangeByInt(1);
+                    }
+
+                    if (enemys[i].hitBox(50, player1.playerPos) == true)
+                    {
+
+                        enemys[i].exist = false;
+
+                        scoreFunc.player1ScoreChangeByInt(-1);
+                    }
+                    else if (enemys[i].hitBox(50, player2.playerPos) == true)
+                    {
+
+                        enemys[i].exist = false;
+
+                        scoreFunc.player2ScoreChangeByInt(-1);
+                    }
+
+
+                }
+                if(scoreFunc.player1Score<0)
+                {
+                    gameover = true;
+                    win1 = true;
+                    
+                }
+                else if(scoreFunc.player2Score<0)
+                {
+                    gameover = true;
+                }
+
+            }
+           
 
         }
 
@@ -160,6 +193,7 @@ namespace MohawkGame2D
         {
             int respawn = 0;
 
+            //Collects if all enemies are dead
             for (int i = 0; i < enemys.Length; i++)
             {
                 if (enemys[i].exist == false)
@@ -168,7 +202,7 @@ namespace MohawkGame2D
                 }
 
             }
-
+            //respawns enemeis if there all dead
             if(respawn >= enemys.Length)
             {
                 for (int i = 0; i < enemys.Length; i++)
