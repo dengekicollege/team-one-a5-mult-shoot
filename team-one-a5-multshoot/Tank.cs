@@ -12,14 +12,19 @@ public class Tank
     {
 
     }
-    Texture2D redtank = Graphics.LoadTexture("../../../../assets/graphics/TankSprite.png");
-    Texture2D bluetank = Graphics.LoadTexture("../../../../assets/graphics/TankSprite2.png");
-    public void Update()
+    public Texture2D redtank = Graphics.LoadTexture("../../../assets/graphics/TankSprite.png");
+    public Texture2D bluetank = Graphics.LoadTexture("../../../assets/graphics/TankSprite2.png");
+    public Vector2 position;
+   
+    public void redtankP()
     {
-        Graphics.Scale = 1;
-        Graphics.Draw(redtank, 0, 0);
-        Graphics.Scale = 1;
-        Graphics.Draw(bluetank, 0, 0);
+        Graphics.Scale = 0.1f;
+        Graphics.Draw(redtank, position);
+    }
+    public void bluetankP()
+    {
+        Graphics.Scale = 0.1f;
+        Graphics.Draw(bluetank, position);
     }
 
 

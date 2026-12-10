@@ -48,6 +48,7 @@ namespace MohawkGame2D
                 enemys[i].TryCollideWithOtherEnemies(enemys);
 
             }
+            player2.red = true;
             player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, 341, Window.Height / 1.5f);
 
             player2.Setup(KeyboardKey.Down, KeyboardKey.Up, KeyboardKey.Right, KeyboardKey.Left, Color.Blue, 682, Window.Height / 1.5f);

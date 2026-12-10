@@ -11,11 +11,13 @@ namespace MohawkGame2D
     {
         public Vector2 playerPos;
         // keyboard vars
+        public bool red = false;
         KeyboardKey down;
         KeyboardKey up;
         KeyboardKey right;
         KeyboardKey left;
         Color playerColor;
+        Tank tan = new Tank();
 
         // setup a new player with unique controls
         public void Setup(KeyboardKey down, KeyboardKey up, KeyboardKey right, KeyboardKey left, Color color, float x, float y)
@@ -36,12 +38,16 @@ namespace MohawkGame2D
         {
             //drawing the tank, get rid of this or replace with tank sprites
             playerSpeed = 300;
-            Draw.FillColor = playerColor;
-            Draw.SetLineColor(Color.Black);
-            Draw.SetLineSize(10);
-            Draw.Circle(playerPos, 50);
-            Draw.SetLineColor(Color.Gray);
-            Draw.SetLineSize(15);
+            tan.position = playerPos;
+            if(red == true)
+            {
+                tan.redtankP();
+            }
+            else if(red == false)
+            { 
+                tan.bluetankP();
+
+            }
             // Down Cannon = 0
             aim[0] = new Vector2 (playerPos.X, playerPos.Y + 70);
             // Up Cannon = 1
@@ -84,8 +90,7 @@ namespace MohawkGame2D
                 aimDir = aim[3];
                 
             }
-            //drawing cannon
-            Draw.Line(playerPos, aimDir);
+            
 
         }
         //Colisioson detection
