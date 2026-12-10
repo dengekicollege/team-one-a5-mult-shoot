@@ -7,19 +7,20 @@ public class Bullet
 {
 	public Vector2 position = Vector2.UnitX * 10000;
 
-	Vector2 velocity;
+	Vector2 velocity = new Vector2(1,1);
 
-	int bulletRadius = 10;
+	public float bulletRadius = 10;
 	public void Setup(Vector2 position, Vector2 velocity)
 	{
 		this.position = position;
 
-		this.velocity = velocity;
+		//this.velocity = velocity;
 	}
 
-	public void UpdatePosition()
+	public void UpdatePosition(Vector2 direction)
 	{
-		position += velocity * Time.DeltaTime;
+		velocity = new Vector2(100,100) * direction * Time.DeltaTime;
+		position += velocity;
 	}
 
 	public void Render()

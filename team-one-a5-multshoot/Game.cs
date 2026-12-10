@@ -10,7 +10,7 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
-        Texture2D BG = Graphics.LoadTexture("C:\\Users\\epicg\\source\\repos\\team-one-a5-mult-shoot11\\team-one-a5-multshoot\\assets\\graphics\\Background2.png");
+        
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -20,6 +20,7 @@ namespace MohawkGame2D
         Enemies[] enemys = new Enemies[100];
         Bullet player1bullet = new Bullet();
         Bullet player2bullet = new Bullet();
+        Background BG = new Background();
         public void Setup()
         {
             Window.SetSize(1024, 1024);
@@ -49,7 +50,7 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-            Background BG = new Background();
+            
             BG.Update();
 
             player1.Update();
@@ -63,10 +64,13 @@ namespace MohawkGame2D
 
             }
 
-            
+
+
+          
+
 
             //shoot for player 1
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
             {
                 Vector2 direction = player1.aimDir;
 
@@ -78,13 +82,46 @@ namespace MohawkGame2D
 
                 //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
 
-                player1bullet.Setup(player1.playerPos, direction * 50);
+                player1bullet.Setup(player1.aimDir, direction * 50);
+                
+            }
+            
+            
+            player1bullet.UpdatePosition(Vector2.Normalize(player1.aimDir - player1.playerPos));
+            player1bullet.Render();
+            //shoot for player 2
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Enter) == true)
+            {
+                Vector2 direction = player2.aimDir;
+
+                float x = direction.X;
+
+                float y = direction.Y;
+
+                float angleFromPlayerToTarget = MathF.Atan2(y, x);
+
+                //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
+
+                player2bullet.Setup(player2.aimDir, direction * 50);
             }
 
-            player1bullet.UpdatePosition();
-            //shoot for player 2
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Enter))
+            player2bullet.UpdatePosition(Vector2.Normalize(player2.aimDir - player2.playerPos));
+            player2bullet.Render();
+
+            for (int i = 0; i < enemys.Length; i++)
             {
+
+                if (enemys[i].hitBox(player1bullet.bulletRadius, player1bullet.position) == true)
+                {
+
+                    enemys[i].exist = false;
+                }
+                else if (enemys[i].hitBox(player2bullet.bulletRadius, player2bullet.position) == true)
+                {
+
+                    enemys[i].exist = false;
+                }
+
 
             }
 

@@ -9,7 +9,7 @@ namespace MohawkGame2D
     internal class Enemies
     {
 
-        bool exist = true;
+        public bool exist = true;
         float size = 50;
         Vector2 position;
         Vector2 direction;
