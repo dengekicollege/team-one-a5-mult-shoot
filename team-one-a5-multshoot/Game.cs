@@ -95,7 +95,7 @@ namespace MohawkGame2D
                 Text.Draw($"Player 2: {scoreFunc.player2Score}", 0, 30);
 
 
-
+             
 
                 //shoot for player 1
                 if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
@@ -135,6 +135,23 @@ namespace MohawkGame2D
 
                 player2bullet.UpdatePosition(direction2);
                 player2bullet.Render();
+
+                if(player1.hitBox(player2bullet.bulletRadius, player2bullet.position) == true)
+                {
+                    scoreFunc.player1ScoreChangeByInt(5);
+                    scoreFunc.player2ScoreChangeByInt(-5);
+
+
+                }
+                if (player2.hitBox(player1bullet.bulletRadius, player1bullet.position) == true)
+                {
+                    scoreFunc.player2ScoreChangeByInt(5);
+                    scoreFunc.player1ScoreChangeByInt(-5);
+
+
+                }
+
+
 
                 for (int i = 0; i < enemys.Length; i++)
                 {

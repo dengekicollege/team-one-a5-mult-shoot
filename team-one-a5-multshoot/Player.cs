@@ -1,6 +1,7 @@
 ﻿using System;
-using System.Numerics;
+using System.Drawing;
 using System.IO;
+using System.Numerics;
 using System.Runtime;
 
 namespace MohawkGame2D
@@ -86,6 +87,20 @@ namespace MohawkGame2D
             //drawing cannon
             Draw.Line(playerPos, aimDir);
 
+        }
+        public bool hitBox(float rad, Vector2 point)
+        {
+
+            float circlesRadii = rad + 50;
+            bool ishitboxHit = Vector2.Distance(playerPos, point) <= circlesRadii;
+            if (ishitboxHit == true)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 
