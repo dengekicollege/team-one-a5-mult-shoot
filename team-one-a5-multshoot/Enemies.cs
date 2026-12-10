@@ -29,6 +29,7 @@ namespace MohawkGame2D
         {
             sprites.Setup();
             exist = true;
+            field = false;
             center = Window.Size / 2;
             //speed = Random.Vector2(80, 120, 80, 120);
             speed = new Vector2(80, 80);

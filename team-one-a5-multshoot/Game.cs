@@ -18,7 +18,7 @@ namespace MohawkGame2D
 
         Player player1 = new Player();
         Player player2 = new Player();
-        Enemies[] enemys = new Enemies[10];
+        Enemies[] enemys = new Enemies[100];
         Bullet player1bullet = new Bullet();
         Bullet player2bullet = new Bullet();
         Background BG = new Background();
@@ -153,7 +153,7 @@ namespace MohawkGame2D
 
 
 
-
+        //Respawn mechanics once all enemies are dead
         public void respawn()
         {
             int respawn = 0;
@@ -162,7 +162,7 @@ namespace MohawkGame2D
             {
                 if (enemys[i].exist == false)
                 {
-                    i++;
+                    respawn++;
                 }
 
             }
