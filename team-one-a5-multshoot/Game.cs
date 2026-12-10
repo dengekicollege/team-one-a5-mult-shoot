@@ -18,7 +18,7 @@ namespace MohawkGame2D
 
         Player player1 = new Player();
         Player player2 = new Player();
-        Enemies[] enemys = new Enemies[100];
+        Enemies[] enemys = new Enemies[200];
         Bullet player1bullet = new Bullet();
         Bullet player2bullet = new Bullet();
         Background BG = new Background();
@@ -134,23 +134,25 @@ namespace MohawkGame2D
                     scoreFunc.player2ScoreChangeByInt(1);
                 }
 
+                if (enemys[i].hitBox(50, player1.playerPos) == true)
+                {
+
+                    enemys[i].exist = false;
+
+                    scoreFunc.player1ScoreChangeByInt(-1);
+                }
+                else if (enemys[i].hitBox(50, player2.playerPos) == true)
+                {
+
+                    enemys[i].exist = false;
+
+                    scoreFunc.player2ScoreChangeByInt(-1);
+                }
+
 
             }
 
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
         //Respawn mechanics once all enemies are dead
