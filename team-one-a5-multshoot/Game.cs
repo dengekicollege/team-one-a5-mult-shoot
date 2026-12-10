@@ -17,15 +17,17 @@ namespace MohawkGame2D
 
         Player player1 = new Player();
         Player player2 = new Player();
-        Enemies[] enemys = new Enemies[100];
+        Enemies[] enemys = new Enemies[10];
         Bullet player1bullet = new Bullet();
         Bullet player2bullet = new Bullet();
         Background BG = new Background();
+        Vector2 direction1;
+        Vector2 direction2;
         public void Setup()
         {
             Window.SetSize(1024, 1024);
 
-            Window.SetTitle("Mult Shoot");
+            Window.SetTitle("Tank Survivor Versus");
 
             player1.Setup(KeyboardKey.S, KeyboardKey.W, KeyboardKey.D, KeyboardKey.A, Color.Red, 341, Window.Height / 1.5f);
 
@@ -72,40 +74,40 @@ namespace MohawkGame2D
             //shoot for player 1
             if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
             {
-                Vector2 direction = player1.aimDir;
+                direction1 = Vector2.Normalize(player1.aimDir - player1.playerPos);
 
-                float x = direction.X;
+                float x = direction1.X;
 
-                float y = direction.Y;
+                float y = direction1.Y;
 
                 float angleFromPlayerToTarget = MathF.Atan2(y, x);
 
                 //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
 
-                player1bullet.Setup(player1.aimDir, direction * 50);
+                player1bullet.Setup(player1.aimDir, direction1 * 50);
                 
             }
             
             
-            player1bullet.UpdatePosition(Vector2.Normalize(player1.aimDir - player1.playerPos));
+            player1bullet.UpdatePosition(direction1);
             player1bullet.Render();
             //shoot for player 2
             if (Input.IsKeyboardKeyPressed(KeyboardKey.Enter) == true)
             {
-                Vector2 direction = player2.aimDir;
+                direction2 = Vector2.Normalize(player2.aimDir - player2.playerPos);
 
-                float x = direction.X;
+                float x = direction2.X;
 
-                float y = direction.Y;
+                float y = direction2.Y;
 
                 float angleFromPlayerToTarget = MathF.Atan2(y, x);
 
                 //Vector2 shootdirection = new Vector2(MathF.Cos(), MathF.Sin());
 
-                player2bullet.Setup(player2.aimDir, direction * 50);
+                player2bullet.Setup(player2.aimDir, direction2 * 50);
             }
 
-            player2bullet.UpdatePosition(Vector2.Normalize(player2.aimDir - player2.playerPos));
+            player2bullet.UpdatePosition(direction2);
             player2bullet.Render();
 
             for (int i = 0; i < enemys.Length; i++)

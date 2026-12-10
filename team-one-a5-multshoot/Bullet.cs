@@ -19,7 +19,7 @@ public class Bullet
 
 	public void UpdatePosition(Vector2 direction)
 	{
-		velocity = new Vector2(100,100) * direction * Time.DeltaTime;
+		velocity = new Vector2(300,300) * direction * Time.DeltaTime;
 		position += velocity;
 	}
 
