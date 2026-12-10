@@ -60,7 +60,7 @@ namespace MohawkGame2D
 
             for (int i = 0; i < player2bullet.Length; i++)
             {
-                player2bullet[i].Setup(KeyboardKey.Space, player2);
+                player2bullet[i].Setup(KeyboardKey.Enter, player2);
             }
         }
 
@@ -97,13 +97,13 @@ namespace MohawkGame2D
                 player2bullet[i].Update();
             }
             // hard coded input for setup velocity every time shoot button is pressed
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
-            {
-                for(int i = 0; i < player1bullet.Length; i++)
-                {
-                    player1bullet[i].SetupVelocity(player1.playerPos, 50);
-                }
-            }
+            //if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
+            //{
+            //    for(int i = 0; i < player1bullet.Length; i++)
+            //    {
+            //        player1bullet[i].SetupVelocity(player1.playerPos, 50);
+            //    }
+            //}
             // update pos and render bullets
             foreach (Bullet bullet in player1bullet)
             {

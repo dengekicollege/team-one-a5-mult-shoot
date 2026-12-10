@@ -41,13 +41,13 @@ public class Bullet
 		Draw.FillColor = Color.Gray;
 		Draw.Circle(bulletspawnpos, 10);
 	}
-	public void SetupVelocity(Vector2 player, int velocity)
+	public void SetupVelocity(int velocity)
 	{
-		this.playerPosition = player;
+		//this.playerPosition = player;
 
 		this.bulletVelocity.X = velocity;
 
-		this.bulletVelocity.X = velocity;
+		this.bulletVelocity.Y = velocity;
 	}
 	public void Update()
 	{
@@ -59,11 +59,15 @@ public class Bullet
 
 		if (Input.IsKeyboardKeyPressed(shoot) == true)
 		{
-			Vector2 vectorFromPlayerToTarget = playerPosition - direction;
+			//Vector2 vectorFromPlayerToTarget = playerPosition - direction;
 
-			float x = vectorFromPlayerToTarget.X;
+			//float x = vectorFromPlayerToTarget.X;
 
-			float y = vectorFromPlayerToTarget.Y;
+			//float y = vectorFromPlayerToTarget.Y;
+
+			float x = direction.X;
+
+			float y = direction.Y;
 
 			float angle = MathF.Atan2(y, x);
 			//spread range of bullets in degrees
@@ -77,6 +81,7 @@ public class Bullet
 				float shootangle = angle - spreadRangeRad / 2 * spreadRangeRad * percent;
 				Vector2 shootdir = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
 				// function for new setup on each bullet in game class
+				SetupVelocity(50);
 			}
 
 
