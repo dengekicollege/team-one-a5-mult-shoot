@@ -52,7 +52,8 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-            
+
+            respawn();
             BG.Update();
 
             player1.Update();
@@ -127,6 +128,44 @@ namespace MohawkGame2D
 
             }
 
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        public void respawn()
+        {
+            int respawn = 0;
+
+            for (int i = 0; i < enemys.Length; i++)
+            {
+                if (enemys[i].exist == false)
+                {
+                    i++;
+                }
+
+            }
+
+            if(respawn >= enemys.Length)
+            {
+                for (int i = 0; i < enemys.Length; i++)
+                {
+                    enemys[i].Spawn();
+                }
+
+            }
         }
     }
 
