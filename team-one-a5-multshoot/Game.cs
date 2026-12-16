@@ -29,6 +29,7 @@ namespace MohawkGame2D
 
         bool gameover = false;
         bool win1 = true;
+        bool win2 = true;
         public void Setup()
         {
             Window.SetSize(1024, 1024);
@@ -67,7 +68,7 @@ namespace MohawkGame2D
                     Text.Draw($"Player 1 Wins Score: {scoreFunc.player1Score}", 200, 200);
                 }
 
-                else if(win1 == false)
+                else if(win2 == true)
                 {
                     Text.Draw($"Player 2 Wins Score: {scoreFunc.player2Score}", 200, 200);
 
@@ -196,6 +197,7 @@ namespace MohawkGame2D
                 else if(scoreFunc.player2Score<0)
                 {
                     gameover = true;
+                    win2 = true;
                 }
 
                 player1.Update();
