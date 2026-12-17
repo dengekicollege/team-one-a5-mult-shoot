@@ -231,6 +231,7 @@ namespace MohawkGame2D
                 {
                     enemys[i].Spawn();
                 }
+                
 
             }
         }
